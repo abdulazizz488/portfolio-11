@@ -1,0 +1,28 @@
+.skill-card {
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+.skill-card:hover {
+  transform: scale(1.06);
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  background-color: var(--accent);
+}
+
+.skill-card:hover .skill-name {
+  color: var(--bg);
+}
+
+.skill-name {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  color: var(--text);
+  font-size: 0.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}

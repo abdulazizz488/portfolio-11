@@ -1,0 +1,115 @@
+.home .summary {
+  text-align: center;
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.summary h2 {
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.summary h2::before,
+.summary h2::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border) 0px,
+    var(--border) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  animation: groundScroll 0.4s linear infinite;
+}
+
+.summary h2::after {
+  animation-direction: reverse;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.summary-card {
+  background-color: var(--bg-card);
+  padding: 1.5rem 1rem;
+  border: 2px solid var(--border);
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.summary-card:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.summary-card:hover h3,
+.summary-card:hover p {
+  color: var(--bg);
+}
+
+.summary-card h3 {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  word-break: break-word;
+}
+
+.summary-card h3::after {
+  display: none;
+}
+
+.summary-card p {
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.quick-links {
+  text-align: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-card h3 {
+    font-size: 0.5rem;
+  }
+
+  .summary-card p {
+    font-size: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

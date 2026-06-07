@@ -1,0 +1,145 @@
+.project-page {
+  animation: fadeInUp 0.6s ease forwards;
+  position: relative;
+}
+
+.project-page::before,
+.project-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--accent) 0px,
+    var(--accent) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+  opacity: 0.2;
+}
+
+.project-page::before {
+  left: 0.5rem;
+}
+
+.project-page::after {
+  right: 0.5rem;
+}
+
+.project-page h1 {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--text);
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.project-page h1::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0px,
+    var(--accent) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.filter-btn:hover {
+  background-color: var(--bg-card);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background-color: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.projects-grid--inggris {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  justify-items: center;
+  max-width: 900px;
+}
+
+.projects-grid--inggris .project-card {
+  max-width: 420px;
+}
+
+.projects-grid--it {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  justify-items: center;
+  max-width: 800px;
+}
+
+.projects-grid--it .project-card,
+.projects-grid--semua .project-card {
+  max-width: 380px;
+}
+
+@keyframes pixelScan {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 12px; }
+}
+
+.project-page::before,
+.project-page::after {
+  animation: pixelScan 0.5s linear infinite;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page h1 {
+    font-size: 1rem;
+  }
+}

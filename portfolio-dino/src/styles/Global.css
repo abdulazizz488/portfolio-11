@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f5;
+  --bg-card: #eeeeee;
+  --text: #111111;
+  --text-muted: #444444;
+  --border: #333333;
+  --accent: #000000;
+  --max-width: 1200px;
+  --transition: 0.3s ease;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Pixelify Sans', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-wrapper {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.main-visible {
+  opacity: 1;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-pixel);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+h1::after,
+h2::after,
+h3::after,
+h4::after {
+  content: '';
+  display: block;
+  height: 4px;
+  margin-top: 0.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border) 0px,
+    var(--border) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  animation: underlineScroll 1.5s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes underlineScroll {
+  from { background-position: 0 0; }
+  to { background-position: -16px 0; }
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 0.9rem; }
+h4 { font-size: 0.75rem; }
+
+p {
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all var(--transition);
+  text-align: center;
+  text-decoration: none;
+  image-rendering: pixelated;
+}
+
+.btn:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--bg);
+  color: var(--accent);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+.image-rendering-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes groundScroll {
+  from { background-position: 0 0; }
+  to { background-position: -16px 0; }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem;
+  }
+
+  h1 { font-size: 1.15rem; }
+  h2 { font-size: 0.9rem; }
+  h3 { font-size: 0.75rem; }
+
+  .btn {
+    font-size: 0.55rem;
+    padding: 0.7rem 1.25rem;
+  }
+}
